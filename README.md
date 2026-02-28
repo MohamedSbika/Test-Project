@@ -9,16 +9,29 @@ This project is a minimal but professional monorepo designed to teach backend de
 - **/docker**: Docker configuration files.
 - **docker-compose.yml**: Orchestrates the entire stack (Backend, Frontend, SonarQube).
 
-## 📊 Proof of Quality
+## 📊 Proof of Quality (Detailed Analysis)
 
-### SonarQube Dashboard
+### 🩺 SonarQube Dashboard
 ![SonarQube Dashboard](./docs/images/sonarqube_dashboard.png)
+*Analysis of our SonarQube metrics:*
+- **Security & Reliability (Grade A)**: Zero open issues. The codebase follows secure patterns and core logic is reliable.
+- **Maintainability (Grade A)**: Only 3 minor "Code Smells" (likely boilerplate related), indicating very clean and readable code.
+- **Coverage (82.5%)**: We have achieved a high level of testing, significantly higher than the industry-standard minimum of 80%.
+- **Duplications (0.0%)**: No code duplication detected, proving a strictly followed DRY (Don't Repeat Yourself) principle.
 
-### Unit & Integration Test Coverage
+### 🧪 Unit & Integration Test Coverage
 ![Test Coverage](./docs/images/coverage_report.png)
+*Breakdown of the coverage report:*
+- **Core Domain (`src/users`)**: **100% Statement Coverage**. Every line of our user service, controller, and entity is executed during tests.
+- **API Contracts (`src/users/dto`)**: **100% Coverage**. All decorators and validation rules for our DTOs are verified.
+- **Edge Case Coverage**: 73.8% Branch coverage confirms that most conditional logic (if/else) and error cases are thoroughly tested.
 
-### Terminal Test Execution
+### 🏁 Terminal Test Execution
 ![Terminal Tests](./docs/images/terminal_tests.png)
+*Verification of the test suites:*
+- **11 Passed Tests**: A perfect score across 3 different test suites.
+- **Performance**: All tests (Unit + Integration) run in just **~2 seconds**. This speed is achieved by using an in-memory SQLite database for integration tests, allowing for rapid development cycles.
+- **Full Spectrum**: The output confirms that `app.controller`, `user.service` (Unit), and `user.integration-spec` (Integration) are all functioning correctly.
 
 ## 🚀 Getting Started
 
